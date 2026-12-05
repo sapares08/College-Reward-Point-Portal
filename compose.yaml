@@ -1,0 +1,16 @@
+services:
+  campus-passbook:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      CAMPUS_DB: /data/campus.sqlite
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - campus-passbook-data:/data
+
+volumes:
+  campus-passbook-data:
